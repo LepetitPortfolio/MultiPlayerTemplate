@@ -29,16 +29,23 @@ void AMPT_PuzzleCube::Tick(float DeltaTime)
 
 }
 
-void AMPT_PuzzleCube::Interact(AActor* _InteractingActor)
+void AMPT_PuzzleCube::OnInteract_Implementation(APawn* _InteractingPawn)
 {
-	AMPT_PuzzleCharacterExemple* puzzleCharacter = Cast<AMPT_PuzzleCharacterExemple>(_InteractingActor);
-
-	if (puzzleCharacter)
+	if (!IsNetMode(NM_Client))
 	{
-		m_StaticMesh->SetSimulatePhysics(false);
+		AMPT_PuzzleCharacterExemple* puzzleCharacter = Cast<AMPT_PuzzleCharacterExemple>(_InteractingPawn);
+		if (puzzleCharacter)
+		{
+			m_StaticMesh->SetSimulatePhysics(false);
 
-		FAttachmentTransformRules attachmentRules(EAttachmentRule::SnapToTarget, true);
-		AttachToComponent(puzzleCharacter->GetCubeLocation(), attachmentRules, FName("PuzzleCube"));
+			FAttachmentTransformRules attachmentRules(EAttachmentRule::SnapToTarget, true);
+			AttachToComponent(puzzleCharacter->GetCubeLocation(), attachmentRules, FName("PuzzleCube"));
+		}
 	}
+}
+
+bool AMPT_PuzzleCube::OnInteract_Validate(APawn* _InteractingPawn)
+{
+	return true;
 }
 

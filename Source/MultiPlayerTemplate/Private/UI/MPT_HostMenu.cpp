@@ -83,13 +83,11 @@ void UMPT_HostMenu::CreateHost()
 {
 	const ULocalPlayer* Player = GetGameInstance<UMPT_GameInstance>()->GetFirstGamePlayer();
 
-	FString LevelName = MapInfosSelected->Level.GetAssetName();
-
 	FUniqueNetIdRepl unr = Player->GetPreferredUniqueNetId();
 
 	FUniqueNetIdPtr userID = unr.GetUniqueNetId();
 
 	//FUniqueNetId uID = Player->GetPreferredUniqueNetId().GetUniqueNetId();
 
-	GetGameInstance<UMPT_GameInstance>()->GetNetworkSystem()->HostSession(GetWorld(), Player->GetPreferredUniqueNetId().GetUniqueNetId(), SessionName, LevelName, IsLAN, IsPresence, PlayersMax);
+	GetGameInstance<UMPT_GameInstance>()->GetNetworkSystem()->HostSession(GetWorld(), Player->GetPreferredUniqueNetId().GetUniqueNetId(), SessionName, MapInfosSelected, IsLAN, IsPresence, PlayersMax);
 }

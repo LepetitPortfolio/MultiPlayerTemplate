@@ -39,7 +39,7 @@ void AMPT_PuzzleCharacterExemple::ServerInteract_Implementation(AActor* _TargetA
         IMPT_Interactable* interactable = Cast<IMPT_Interactable>(_TargetActor);
         if (interactable)
         {
-            interactable->Interact(this);
+            interactable->OnInteract(this);
         }
     }
 }

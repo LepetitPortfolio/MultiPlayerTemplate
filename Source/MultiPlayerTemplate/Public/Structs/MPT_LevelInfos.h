@@ -3,6 +3,7 @@
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "Engine/DataTable.h"
 #include "Engine/LevelScriptActor.h"
+#include "GameFramework/GameModeBase.h"
 
 #include "MPT_LevelInfos.generated.h"
 
@@ -21,7 +22,7 @@ public:
 	TSoftObjectPtr<UWorld> Level = nullptr;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "LevelInfos")
-	TSubclassOf<APawn> DefaultPawnClass = nullptr;
+	TSubclassOf<AGameModeBase> GameModeClassUsed = nullptr;
 
 	FMPT_LevelInfos() {}
 };

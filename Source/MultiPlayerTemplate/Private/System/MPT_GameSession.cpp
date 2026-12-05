@@ -5,6 +5,8 @@
 #include "Engine/LocalPlayer.h"
 #include "UI/MPT_HUDSystem.h"
 #include "OnlineSessionSettings.h"
+#include "GameFramework/GameModeBase.h"
+
 
 
 
@@ -31,13 +33,14 @@ void AMPT_GameSession::SetGameInstance(UGameInstance* NewGameInstance)
 	}
 }
 
-bool AMPT_GameSession::HostSession(UWorld* World, FUniqueNetIdPtr UserId, FString SessionN, FString MapName, bool bIsLAN, bool bIsPresence, int32 MaxNumPlayers)
+bool AMPT_GameSession::HostSession(UWorld* World, FUniqueNetIdPtr UserId, FString SessionN, FMPT_LevelInfos* LevelInfos, bool bIsLAN, bool bIsPresence, int32 MaxNumPlayers)
 {
 	CurrentWorld = World;
-	return HostSession(UserId, SessionN, MapName, bIsLAN, bIsPresence, MaxNumPlayers);
+	return HostSession(UserId, SessionN, LevelInfos, bIsLAN, bIsPresence, MaxNumPlayers);
 }
 
-bool AMPT_GameSession::HostSession(FUniqueNetIdPtr UserId, FString SessionN, FString MapName, bool bIsLAN, bool bIsPresence, int32 MaxNumPlayers)
+
+bool AMPT_GameSession::HostSession(FUniqueNetIdPtr UserId, FString SessionN, FMPT_LevelInfos* LevelInfos, bool bIsLAN, bool bIsPresence, int32 MaxNumPlayers)
 {
 	//RegisterServer();
 
@@ -60,12 +63,23 @@ bool AMPT_GameSession::HostSession(FUniqueNetIdPtr UserId, FString SessionN, FSt
 			SessionSettings->bShouldAdvertise = true;
 
 
-			/*//SessionSettings->bAllowInvites = true;
+			/*SessionSettings->bAllowInvites = true;
 			SessionSettings->bAllowJoinViaPresence = true;
 			SessionSettings->bAllowJoinViaPresenceFriendsOnly = false;*/
+			
+			if (LevelInfos)
+			{
+				if (LevelInfos->Level != nullptr)
+				{
+					SessionSettings->Set(SETTING_MAPNAME, LevelInfos->Level.GetAssetName(), EOnlineDataAdvertisementType::ViaOnlineService);
+				}
 
-			SessionSettings->Set(SETTING_MAPNAME, MapName, EOnlineDataAdvertisementType::ViaOnlineService);
-
+				if(LevelInfos->GameModeClassUsed != nullptr)
+				{
+					SessionSettings->Set(SETTING_GAMEMODE, LevelInfos->GameModeClassUsed.Get()->GetName(), EOnlineDataAdvertisementType::ViaOnlineService);
+				}
+			}
+			
 			if (!SessionN.IsEmpty())
 			{
 				FOnlineSessionSetting CustomSetting;

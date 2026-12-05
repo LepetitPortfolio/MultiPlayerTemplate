@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "Online.h"
 //#include "Online/OnlineSessionNames.h"
+#include "Structs/MPT_LevelInfos.h"
 #include "GameFramework/GameSession.h"
 #include "MPT_GameSession.generated.h"
 
@@ -27,7 +28,7 @@ public:
 
 	/* Create Session */
 
-	bool HostSession(UWorld* World, TSharedPtr<const FUniqueNetId> UserId, FString SessionN, FString MapName, bool bIsLAN, bool bIsPresence, int32 MaxNumPlayers);
+	bool HostSession(UWorld* World, TSharedPtr<const FUniqueNetId> UserId, FString SessionN, FMPT_LevelInfos* LevelInfos, bool bIsLAN, bool bIsPresence, int32 MaxNumPlayers);
 
 	/**
 	*	Function to host a game!
@@ -38,7 +39,7 @@ public:
 	*	@Param		bIsPresence		"Is the Session to create a presence Session"
 	*	@Param		MaxNumPlayers	        Number of Maximum allowed players on this "Session" (Server)
 	*/
-	bool HostSession(TSharedPtr<const FUniqueNetId> UserId, FString SessionN, FString MapName, bool bIsLAN, bool bIsPresence, int32 MaxNumPlayers);
+	bool HostSession(TSharedPtr<const FUniqueNetId> UserId, FString SessionN, FMPT_LevelInfos* LevelInfos, bool bIsLAN, bool bIsPresence, int32 MaxNumPlayers);
 
 
 	/* Find Session */

@@ -19,5 +19,9 @@ class MULTIPLAYERTEMPLATE_API IMPT_Interactable
 	GENERATED_BODY()
 
 public:
-	virtual void Interact(AActor* _InteractingActor) = 0;
+
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Interaction")
+	void OnInteract(APawn* _InteractingPawn);
+	virtual void OnInteract_Implementation(APawn* _InteractingPawn) = 0;
+	virtual bool OnInteract_Validate(APawn* _InteractingPawn) = 0;
 };
